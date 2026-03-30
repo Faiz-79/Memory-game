@@ -1,0 +1,170 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #2c3e50;
+  color: #ecf0f1;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+#player-turn, #moves {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+/* Scores container */
+.scores-container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 400px;
+  margin: 10px auto;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.player-score {
+  padding: 8px 16px;
+  border-radius: 8px;
+  width: 45%;
+  box-sizing: border-box;
+  background-color: #34495e;
+  transition: background-color 0.3s ease;
+}
+
+.player-score.active-player {
+  background-color: #27ae60; /* green highlight */
+  color: white;
+  box-shadow: 0 0 10px #27ae60;
+}
+
+/* Restart button */
+button#restart-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin-top: 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  border: none;
+  background-color: #3498db;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+button#restart-btn:hover {
+  background-color: #2980b9;
+}
+
+/* Game board */
+.game-container {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  grid-gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.card {
+  width: 100px;
+  height: 100px;
+  background-color: #2980b9;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card .front,
+.card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 50px;
+}
+
+.card .front {
+  background-color: #3498db;
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.card .back {
+  background-color: #2980b9;
+}
+
+/* Winner overlay styles */
+#winner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #f093fb 0%, #5cf557 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  color: white;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+#winner-overlay.hidden {
+  display: none;
+}
+
+.winner-message {
+  background: rgba(0,0,0,0.7);
+  padding: 40px 60px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px #fff;
+  animation: popIn 0.6s ease forwards;
+}
+
+.winner-message h2 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 8px #ff0;
+}
+
+#winner-overlay button {
+  font-size: 1.5rem;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #fff;
+  color: #abf557;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+#winner-overlay button:hover {
+  background: #f093fb;
+  color: white;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

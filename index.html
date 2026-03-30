@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Memory Card Game - Two Player</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Memory Card Game - Two Player</h1>
+  <div id="player-turn">Current Turn: Player 1</div>
+
+  <div id="scores" class="scores-container">
+    <div id="player1-score" class="player-score active-player">
+      Player 1 Score: <span id="score1">0</span> 
+    </div>
+    <div id="player2-score" class="player-score">
+      Player 2 Score: <span id="score2">0</span>
+    </div>
+  </div>
+
+  <div class="game-container" id="game"></div>
+
+  <p id="moves">Moves: 0</p>
+  <button id="restart-btn">Restart Game</button>
+
+  <!-- Winner Overlay -->
+  <div id="winner-overlay" class="hidden">
+    <div class="winner-message">
+      <h2 id="winner-text"></h2>
+      <button id="overlay-restart-btn">Restart Game</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
